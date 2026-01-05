@@ -1,0 +1,18 @@
+config {
+  type: "assertion",
+  name: "alerting_click_threshold",
+  description: "Alert se i click superano quota 10",
+  tags: ['alerting_click_tag',"debug"]
+}
+
+SELECT
+  event_name,
+  COUNT(event_name) AS counter
+FROM
+  ${ref("first_view")}
+WHERE
+  event_name LIKE "click%"
+GROUP BY
+  1
+HAVING
+  counter > 10
