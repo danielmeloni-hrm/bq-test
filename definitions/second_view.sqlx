@@ -1,0 +1,13 @@
+config {
+    type: "view",
+    description: "Conteggio eventi",
+}
+
+
+SELECT
+  event_name,
+  COUNT(event_name) AS count_event
+FROM
+  ${ref("first_view")}
+GROUP BY
+  event_name
